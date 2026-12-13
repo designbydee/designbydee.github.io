@@ -1,0 +1,44 @@
+
+/* ===== Xoxoday: minimal pass, with a little pop (scoped to the Xoxoday case only) ===== */
+#cs-root:has(.xo-hero) { --calm-font: "Instrument Sans", var(--f-display); }
+/* 1 · fewer doodles: no hand-drawn notes, arrows, cursor hint, paper clip or dot grid */
+#cs-root:has(.xo-hero) :is(.doodle, .scursor, .cs-clip, .rail-tape, .story-path, .xarr, .darr) { display: none !important; }
+#cs-root:has(.xo-hero) .cs-paper { background-image: none; }
+/* 2 · one typeface family: swap the handwriting for the body font */
+#cs-root:has(.xo-hero) :is(.xo-cap, .b-cap, .cs-hand, .proc, .sframe figcaption, .anote b, .quote) { font-family: var(--calm-font) !important; }
+#cs-root:has(.xo-hero) .xo-cap { font-size: .78rem; font-weight: 500; letter-spacing: .01em; color: var(--muted); }
+#cs-root:has(.xo-hero) .b-cap { font-size: .78rem; font-weight: 500; }
+#cs-root:has(.xo-hero) .anote b { font-size: 1rem; font-weight: 600; }
+#cs-root:has(.xo-hero) .sframe figcaption { font-size: .85rem; font-weight: 500; }
+#cs-root:has(.xo-hero) .quote { font-size: 1.05rem; font-weight: 500; font-style: italic; line-height: 1.5; }
+#cs-root:has(.xo-hero) .proc { font-size: 1rem; font-weight: 600; gap: .5rem; }
+#cs-root:has(.xo-hero) .proc span { padding: .45rem .75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+/* 3 · straight lines: nothing tilted */
+#cs-root:has(.xo-hero) .rail-card { transform: none; border: 1px solid var(--line); box-shadow: 0 14px 30px -22px rgba(0,0,0,.35); }
+#cs-root:has(.xo-hero) .rail-stamp { transform: none; }
+#cs-root:has(.xo-hero) .sticky { transform: none; box-shadow: none; border-radius: 14px; font: 500 1.02rem/1.45 var(--calm-font); padding: 1.1rem 1.1rem 1.2rem; min-height: 0; }
+#cs-root:has(.xo-hero) .sticky::before { display: none; }
+#cs-root:has(.xo-hero) .sticky:hover { transform: translateY(-2px); }
+#cs-root:has(.xo-hero) .opt .stamp { transform: none; }
+#cs-root:has(.xo-hero) .opt.nope b { text-decoration: none; color: var(--muted); font-weight: 500; }
+#cs-root:has(.xo-hero) .opt { border-style: solid; }
+#cs-root:has(.xo-hero) .opt.pick { border-color: var(--fc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fc) 14%, transparent); }
+#cs-root:has(.xo-hero) .big-stamp { transform: none; width: auto; height: auto; padding: .9rem 1.3rem; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--fc) 6%, var(--surface)); }
+/* 4 · stickers sit still and straight */
+#cs-root:has(.xo-hero) .xo-fl { animation: none !important; }
+#cs-root:has(.xo-hero) :is(.rw-v.v1, .rw-v.v2, .rw-v.v3, .rw-pts, .rw-ch .c1, .rw-ch .c2, .rw-ch .c3, .rw-ch .c4) { transform: none; }
+#cs-root:has(.xo-hero) .rw-stage .rw-phone { transform: none; }
+#cs-root:has(.xo-hero) .rw-stage:hover .v1, #cs-root:has(.xo-hero) .rw-stage:hover .v3 { transform: none; }
+#cs-root:has(.xo-hero) .rw-ch .xo-st:hover { transform: translateY(-3px); }
+/* 5 · the little pop: one accent colour used with intent, soft lifts on hover */
+#cs-root:has(.xo-hero) .cs-title mark { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--fc) 22%, transparent) 62%); color: inherit; padding: 0 .08em; }
+#cs-root:has(.xo-hero) .hmw .bubble { background: var(--fc); color: #fff; }
+#cs-root:has(.xo-hero) .sframe { transform: none !important; transition: translate .3s cubic-bezier(.2,.8,.2,1); }
+#cs-root:has(.xo-hero) .sframe:hover { translate: 0 -3px; }
+#cs-root:has(.xo-hero) .voice .ava { box-shadow: none; }
+/* 6 · case-file details now live in the story: facts row + impact tiles */
+#cs-root:has(.xo-hero) .cs-fact b .sdot2 { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: #1E8E3E; margin-right: .4rem; vertical-align: 1px; }
+#cs-root:has(.xo-hero) .xo-impact { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; min-width: 13rem; }
+#cs-root:has(.xo-hero) .xo-impact li { padding: .95rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+#cs-root:has(.xo-hero) .xo-impact b { display: block; font: 700 1.7rem/1 var(--f-display); color: var(--fc); }
+#cs-root:has(.xo-hero) .xo-impact span { display: block; margin-top: .35rem; font-size: .82rem; color: var(--muted); line-height: 1.35; }

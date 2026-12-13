@@ -1,0 +1,87 @@
+/* ===== Qapita: same calm language, its own motifs (hexagon, ledger paper, stepper, statement) ===== */
+#cs-root[data-cs="qapita"] { --qy: #F6D04D; --hex: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); }
+/* ledger paper: faint graph grid instead of a plain sheet */
+#cs-root[data-cs="qapita"] .cs-paper { background-image: linear-gradient(color-mix(in srgb, var(--fc) 5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--fc) 5%, transparent) 1px, transparent 1px); background-size: 28px 28px; }
+/* title: highlighter in Qapita yellow */
+#cs-root[data-cs="qapita"] .cs-title mark { color: inherit; background: linear-gradient(transparent 60%, color-mix(in srgb, var(--qy) 55%, transparent) 60%, color-mix(in srgb, var(--qy) 55%, transparent) 92%, transparent 92%); padding: 0 .06em; }
+/* hexagon numbers everywhere */
+#cs-root[data-cs="qapita"] .cs-label i { border-radius: 0; clip-path: var(--hex); width: 24px; height: 26px; }
+#cs-root[data-cs="qapita"] .cs-label { gap: .6rem; }
+#cs-root[data-cs="qapita"] .cs-label::after { content: ""; width: 2.4rem; height: 1px; background: color-mix(in srgb, var(--fc) 45%, transparent); }
+/* chapter dividers: a big outlined hexagon carries the number */
+#cs-root[data-cs="qapita"] .cs-main { counter-reset: qch; }
+#cs-root[data-cs="qapita"] .xo-chap { counter-increment: qch; display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); column-gap: 1.2rem; align-items: center; border-top: 0; padding-top: 2rem; background: linear-gradient(90deg, color-mix(in srgb, var(--fc) 40%, transparent), transparent 70%) top left / 100% 1px no-repeat; }
+#cs-root[data-cs="qapita"] .xo-chap::before { content: counter(qch, decimal-leading-zero); grid-row: 1 / span 3; display: grid; place-items: center; width: 4.6rem; height: 5.2rem; clip-path: var(--hex); background: linear-gradient(150deg, var(--fc), color-mix(in srgb, var(--fc) 55%, #1b0f45)); color: #fff; font: 700 1.3rem/1 var(--f-mono); }
+#cs-root[data-cs="qapita"] .xo-chap > * { grid-column: 2; }
+#cs-root[data-cs="qapita"] .xo-chap h2 { margin: .35rem 0 .25rem; }
+/* chapter bar becomes a stepper, like the product's own forms */
+#cs-root[data-cs="qapita"] .xo-story { border-radius: 12px; padding: .35rem .5rem; gap: 0; }
+#cs-root[data-cs="qapita"] .xo-story button { position: relative; border-radius: 8px; padding: .45rem .7rem .45rem .6rem; }
+#cs-root[data-cs="qapita"] .xo-story button + button::before { content: ""; position: absolute; left: -.45rem; top: 50%; width: .9rem; height: 2px; background: var(--line); }
+#cs-root[data-cs="qapita"] .xo-story button i { display: grid; place-items: center; width: 1.15rem; height: 1.3rem; clip-path: var(--hex); background: var(--line); color: var(--ink); opacity: 1; font-size: .58rem; }
+#cs-root[data-cs="qapita"] .xo-story button.done { color: var(--ink); }
+#cs-root[data-cs="qapita"] .xo-story button.done i { background: #2E9E5B; color: transparent; position: relative; }
+#cs-root[data-cs="qapita"] .xo-story button.done i::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: .62rem; }
+#cs-root[data-cs="qapita"] .xo-story button.done + button::before, #cs-root[data-cs="qapita"] .xo-story button.done + button.on::before { background: #2E9E5B; }
+#cs-root[data-cs="qapita"] .xo-story button.on { background: color-mix(in srgb, var(--fc) 14%, var(--surface)); color: var(--ink); }
+#cs-root[data-cs="qapita"] .xo-story button.on i { background: var(--fc); color: #fff; }
+/* at a glance: a case statement, not three cards with arrows */
+#cs-root[data-cs="qapita"] .xo-tldr { grid-template-columns: minmax(0, 1fr); gap: 0; padding: .4rem 1.4rem .6rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); position: relative; }
+#cs-root[data-cs="qapita"] .xo-tldr::before { content: "Case statement · QP-ESOP"; display: flex; justify-content: space-between; padding: .8rem 0 .7rem; border-bottom: 2px solid var(--ink); font: 600 .66rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+#cs-root[data-cs="qapita"] .xo-tldr > i { display: none; }
+#cs-root[data-cs="qapita"] .xo-tldr > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1rem; padding: .85rem 0; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; background: none; }
+#cs-root[data-cs="qapita"] .xo-tldr > div:last-of-type { border-bottom: 0; background: none; }
+#cs-root[data-cs="qapita"] .xo-tldr > div span { padding-top: .2rem; }
+#cs-root[data-cs="qapita"] .xo-tldr > div p { margin: 0; }
+#cs-root[data-cs="qapita"] .xo-tldr > div:last-of-type p { font-weight: 600; }
+/* requirement: a small product spec with clause numbers */
+#cs-root[data-cs="qapita"] .xo-req { border-radius: 14px; }
+#cs-root[data-cs="qapita"] .xo-req::before { content: "Product requirement · v0.1 · Day 0"; display: block; padding: .7rem 1.4rem; background: color-mix(in srgb, var(--fc) 10%, var(--surface)); border-bottom: 1px solid var(--line); font: 600 .66rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fc); }
+#cs-root[data-cs="qapita"] .xo-req li > span { border-radius: 0; clip-path: var(--hex); width: 2rem; height: 2.25rem; background: var(--fc); color: #fff; }
+#cs-root[data-cs="qapita"] .xo-req li > span::before { content: "R"; }
+#cs-root[data-cs="qapita"] .xo-req-hmw { background: color-mix(in srgb, var(--qy) 16%, var(--surface)); border-top: 0; border-left: 4px solid var(--qy); }
+#cs-root[data-cs="qapita"] .xo-req .xo-req-hmw small { color: color-mix(in srgb, #8A5A00 70%, var(--ink)); }
+/* no hand-drawn doodles here: this file is annotated with precise callouts instead */
+#cs-root[data-cs="qapita"] .xo-dd { display: none; }
+#cs-root[data-cs="qapita"] .xo-cap { font: 500 .7rem/1.2 var(--f-mono) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); gap: .5rem; align-items: center; }
+#cs-root[data-cs="qapita"] .xo-cap::before { content: ""; width: 1.4rem; height: 1px; background: currentColor; }
+#cs-root[data-cs="qapita"] .qf-k, #cs-root[data-cs="qapita"] .ql-k { font: 600 .72rem/1.3 var(--f-mono) !important; letter-spacing: .08em; text-transform: uppercase; }
+/* screen, decoded: hexagon pins, statement-like notes */
+#cs-root[data-cs="qapita"] .pin { border-radius: 0; clip-path: var(--hex); width: 26px; height: 30px; margin: -15px 0 0 -13px; background: var(--fc); }
+#cs-root[data-cs="qapita"] .anote .n { border-radius: 0; clip-path: var(--hex); width: 24px; height: 27px; background: var(--fc); }
+#cs-root[data-cs="qapita"] .anote { border-bottom: 1px dashed var(--line); border-radius: 0; }
+#cs-root[data-cs="qapita"] .anno2 .anno-shot { transform: none; box-shadow: 0 30px 50px -34px rgba(30,20,70,.5); }
+/* outcome: a statement with a closing balance, not tiles */
+#cs-root[data-cs="qapita"] .impact { padding: .4rem 1.4rem 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+#cs-root[data-cs="qapita"] .impact .cs-h { padding: .9rem 0 .8rem; width: 100%; border-bottom: 2px solid var(--ink); font-size: clamp(1.2rem, 2.2vw, 1.5rem); }
+#cs-root[data-cs="qapita"] .impact .xo-impact { grid-template-columns: minmax(0, 1fr); gap: 0; }
+#cs-root[data-cs="qapita"] .impact .xo-impact li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .75rem 0; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; background: none; }
+#cs-root[data-cs="qapita"] .impact .xo-impact li:last-child { border-bottom: 0; }
+#cs-root[data-cs="qapita"] .impact .xo-impact b { order: 2; font: 700 1.15rem/1 var(--f-mono); }
+#cs-root[data-cs="qapita"] .impact .xo-impact span { order: 1; margin: 0; font-size: .92rem; color: var(--ink); }
+/* hero: the product in a browser window, with live-looking cards around it */
+.qp-hero2 { position: relative; width: clamp(17rem, 32vw, 27rem); padding: 1.6rem 0 2.4rem; transform-style: preserve-3d; }
+.qb-win { position: relative; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid rgba(30,20,70,.12); box-shadow: 0 34px 60px -30px rgba(30,20,70,.6); transform: translateZ(0); }
+.qb-bar { display: flex; align-items: center; gap: .35rem; padding: .55rem .7rem; background: #F1EFF8; border-bottom: 1px solid #E3E0EF; }
+.qb-bar i { width: .55rem; height: .55rem; border-radius: 50%; background: #D7D3E6; } .qb-bar i:first-child { background: #F08A7E; } .qb-bar i:nth-child(2) { background: #F6D04D; } .qb-bar i:nth-child(3) { background: #7BD389; }
+.qb-bar span { margin-left: .5rem; flex: 1; padding: .25rem .6rem; border-radius: 6px; background: #fff; font: 500 .62rem/1 var(--f-mono); color: #6B6880; }
+.qb-win .slides { position: relative; aspect-ratio: 1812 / 1317; }
+.qb-win .slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
+.qb-win .slides img.on { opacity: 1; }
+.qb-kpi, .qb-price { position: absolute; z-index: 2; padding: .7rem .85rem; border-radius: 12px; background: #fff; color: #1E1B2E; box-shadow: 0 18px 30px -18px rgba(30,20,70,.55); font-family: var(--f-body); transform: translateZ(50px); }
+.qb-kpi { left: -8%; bottom: 0; width: 9.5rem; }
+.qb-kpi small, .qb-price small { display: block; font: 500 .64rem/1 var(--f-body); color: #6B6880; }
+.qb-kpi b { display: block; margin: .3rem 0 .45rem; font: 700 1.25rem/1 var(--f-body); }
+.qb-kpi span { display: block; height: 6px; border-radius: 6px; background: #ECE9F5; overflow: hidden; } .qb-kpi span i { display: block; height: 100%; background: #5B2BD0; border-radius: 6px; animation: qb-grow 2.4s cubic-bezier(.3,1,.4,1) both; }
+@keyframes qb-grow { from { width: 0; } }
+.qb-price { right: -6%; top: 0; display: grid; grid-template-columns: auto auto; gap: .15rem .6rem; align-items: center; }
+.qb-price b { grid-column: 1; font: 700 1.05rem/1 var(--f-body); color: #5B2BD0; }
+.qb-price em { grid-column: 2; grid-row: 1 / span 2; font: 600 .62rem/1 var(--f-body); font-style: normal; padding: .3rem .5rem; border-radius: 999px; background: #ECE6FB; color: #5B2BD0; }
+.qb-hex { position: absolute; right: 4%; bottom: -2%; width: 3.6rem; height: 4.1rem; clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); background: linear-gradient(150deg, #F6D04D, #E0A21B); transform: translateZ(30px) rotate(8deg); opacity: .9; animation: qb-float 5s ease-in-out infinite; }
+@keyframes qb-float { 50% { translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) { .qb-kpi span i, .qb-hex { animation: none; } }
+@media (max-width: 760px) {
+  #cs-root[data-cs="qapita"] .xo-chap { grid-template-columns: 3.4rem minmax(0, 1fr); column-gap: .9rem; } #cs-root[data-cs="qapita"] .xo-chap::before { width: 3.4rem; height: 3.9rem; font-size: 1rem; }
+  #cs-root[data-cs="qapita"] .xo-tldr > div { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  .qp-hero2 { width: min(19rem, 82vw); } .qb-kpi { left: -2%; } .qb-price { right: -2%; }
+}

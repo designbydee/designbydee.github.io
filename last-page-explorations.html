@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last page explorations</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&family=Caveat:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #EFEBE3; --jp: #FCFBF7; --dot: rgba(29,32,24,.13); --ink: #1D2018; --muted: #6A6D64; --line: #E3E0D8; --jink: #2F5BD3;
+  --c-obs: #E8A33D; --c-app: #3B78E7; --c-trv: #2E9E6B; --c-mot: #8C5BD8; --hand: "Caveat", cursive; --disp: "Cabin", sans-serif; --mono: "JetBrains Mono", monospace; }
+* { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 "Instrument Sans", system-ui, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 48px 28px 80px; }
+.intro h1 { font: 700 2.2rem/1.1 var(--disp); margin: 0 0 .4rem; } .intro p { color: var(--muted); max-width: 60ch; margin: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; } .legend span { font: 600 .78rem/1 var(--disp); padding: .45rem .7rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); display: inline-flex; gap: .4rem; align-items: center; } .legend i { width: .6rem; height: .6rem; border-radius: 50%; }
+.opt { margin-top: 64px; } .opt-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.opt-head b { font: 700 .8rem/1 var(--mono); letter-spacing: .12em; color: #fff; background: var(--ink); padding: .45rem .6rem; border-radius: 6px; }
+.opt-head h2 { font: 700 1.5rem/1.2 var(--disp); margin: 0; } .opt-head p { margin: 0; color: var(--muted); flex-basis: 100%; max-width: 75ch; }
+.pros { display: flex; gap: 1.6rem; flex-wrap: wrap; margin: .8rem 0 0; font-size: .85rem; } .pros span::before { content: "+ "; color: var(--c-trv); font-weight: 700; } .pros span.c::before { content: "– "; color: #C5221F; }
+.spread { position: relative; display: grid; grid-template-columns: 1fr 1fr; filter: drop-shadow(0 30px 40px rgba(0,0,0,.14)); }
+.spread::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2.4rem; translate: -50% 0; background: linear-gradient(90deg, transparent, rgba(0,0,0,.07) 45%, rgba(0,0,0,.13) 50%, rgba(0,0,0,.07) 55%, transparent); pointer-events: none; }
+.pg { position: relative; min-height: 600px; padding: 40px 40px 48px; background: var(--jp) radial-gradient(circle, var(--dot) 1px, transparent 1.4px) 0 0 / 20px 20px; }
+.pg.l { border-radius: 20px 4px 4px 20px; } .pg.r { border-radius: 4px 20px 20px 4px; }
+.pno { position: absolute; bottom: 16px; left: 24px; font: italic 500 .8rem Georgia, serif; color: var(--muted); } .pg.r .pno { left: auto; right: 24px; }
+.hand { font-family: var(--hand); } .t1 { font: 700 2.8rem/1 var(--hand); margin: 0; rotate: -2deg; transform-origin: left; } .sub { font: 600 1.15rem/1.2 var(--hand); color: var(--jink); margin: .4rem 0 0; }
+.sample { position: absolute; top: 14px; right: 18px; font: 600 .6rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); padding: .3rem .45rem; border-radius: 4px; }
+.st { display: inline-flex; align-items: center; gap: .3rem; font: 600 .66rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: .3rem .5rem; border-radius: 999px; }
+.st.done { background: #E6F4EA; color: #137333; } .st.wip { background: #FEF7E0; color: #A05A00; } .st.idea { background: #EEF1F6; color: #4A5568; }
+.dot { width: .6rem; height: .6rem; border-radius: 50%; display: inline-block; flex: none; }
+
+/* ===== A: index tabs ===== */
+.A .pg.r { overflow: visible; }
+.A .tabs { position: absolute; right: -44px; top: 40px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+.A .tabs button { width: 44px; height: 112px; border: 0; border-radius: 0 12px 12px 0; cursor: pointer; color: #fff; font: 600 .78rem/1 var(--disp); writing-mode: vertical-rl; letter-spacing: .03em; box-shadow: 4px 6px 10px -6px rgba(0,0,0,.35); opacity: .78; transition: transform .25s, opacity .25s; }
+.A .tabs button[aria-pressed="true"] { opacity: 1; transform: translateX(6px); }
+.A .toc { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 18px; }
+.A .toc li { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: start; padding-bottom: 16px; border-bottom: 1px dashed var(--line); }
+.A .toc .n { font: 700 1.6rem/1 var(--hand); width: 2rem; } .A .toc b { font: 700 1.05rem/1.25 var(--disp); display: block; } .A .toc small { color: var(--muted); font-size: .86rem; }
+.A .toc time { font: italic 500 .95rem Georgia, serif; color: var(--muted); white-space: nowrap; }
+.A .sec-h { display: flex; align-items: center; gap: .6rem; } .A .sec-h h3 { font: 700 2.1rem/1 var(--hand); margin: 0; } .A .sec-p { color: var(--muted); margin: .5rem 0 1.4rem; font-size: .9rem; max-width: 34ch; }
+.A .cards { display: grid; gap: 14px; }
+.A .card { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 18px -14px rgba(0,0,0,.3); }
+.A .thumb { width: 64px; height: 64px; border-radius: 10px; display: grid; place-items: center; font-size: 1.8rem; overflow: hidden; }
+.A .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.A .card b { display: block; font: 600 .98rem/1.25 var(--disp); } .A .card small { display: block; color: var(--muted); font-size: .82rem; margin: .15rem 0 .45rem; }
+.A .more { margin-top: 1.1rem; font: 600 1.15rem var(--hand); color: var(--jink); }
+
+/* ===== B: scrapbook quadrants ===== */
+.B .pg { padding: 32px; }
+.B .zone { position: relative; height: 270px; }
+.B .zl { display: flex; align-items: center; gap: .45rem; font: 700 1.45rem/1 var(--hand); margin-bottom: 12px; }
+.B .cnt { font: 600 .66rem/1 var(--mono); color: var(--muted); border: 1px solid var(--line); padding: .25rem .4rem; border-radius: 999px; background: #fff; }
+.B .sticky { position: absolute; left: 6px; top: 46px; width: 220px; padding: 14px 14px 16px; background: #FFF3B8; rotate: -3deg; box-shadow: 0 10px 18px -12px rgba(0,0,0,.4); }
+.B .sticky small { font: 600 .6rem/1 var(--mono); letter-spacing: .1em; color: #8a6d00; text-transform: uppercase; } .B .sticky p { margin: .35rem 0 0; font: 600 1.18rem/1.15 var(--hand); }
+.B .sticky .fx { color: var(--jink); }
+.B .sk { position: absolute; left: 250px; top: 56px; width: 140px; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; rotate: 4deg; }
+.B .sk text { font: 600 14px var(--hand); fill: var(--jink); stroke: none; }
+.B .pola { position: absolute; background: #fff; padding: 8px 8px 12px; box-shadow: 0 12px 22px -14px rgba(0,0,0,.45); }
+.B .pola img { display: block; width: 100%; height: 150px; object-fit: cover; object-position: top; } .B .pola b { display: block; font: 700 1.1rem/1 var(--hand); margin-top: 6px; }
+.B .p1 { left: 8px; top: 48px; width: 140px; rotate: -4deg; } .B .p2 { left: 132px; top: 64px; width: 140px; rotate: 5deg; } .B .p3 { left: 260px; top: 52px; width: 130px; rotate: -2deg; }
+.B .p3 .ph { height: 150px; display: grid; place-items: center; font-size: 3rem; background: #F1EEE6; }
+.B .ticket { position: absolute; left: 4px; top: 52px; width: 290px; display: grid; grid-template-columns: 1fr 86px; background: #fff; border-radius: 12px; rotate: -2deg; box-shadow: 0 12px 22px -14px rgba(0,0,0,.45); overflow: hidden; }
+.B .ticket .m { padding: 12px 14px; border-right: 2px dashed var(--line); } .B .ticket .m small { font: 600 .58rem/1 var(--mono); letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+.B .ticket .route { font: 700 1.6rem/1 var(--disp); letter-spacing: .02em; margin: .3rem 0; } .B .ticket .route span { color: var(--c-trv); font-size: 1rem; margin: 0 .3rem; }
+.B .ticket .m p { margin: 0; font: 600 1.05rem var(--hand); } .B .ticket .s { display: grid; place-items: center; background: color-mix(in srgb, var(--c-trv) 12%, #fff); font: 600 .7rem/1.3 var(--mono); text-align: center; color: var(--c-trv); }
+.B .stamp { position: absolute; left: 300px; top: 140px; width: 92px; height: 92px; border-radius: 50%; border: 2.5px solid #C5221F; color: #C5221F; display: grid; place-items: center; text-align: center; font: 700 .7rem/1.2 var(--mono); rotate: -14deg; opacity: .75; }
+.B .strip { position: absolute; left: 4px; top: 52px; display: flex; gap: 6px; padding: 8px; background: #2a2b2e; border-radius: 6px; rotate: 1.5deg; box-shadow: 0 12px 22px -14px rgba(0,0,0,.5); }
+.B .fr { width: 76px; height: 96px; background: #fff; border-radius: 3px; display: grid; place-items: center; position: relative; }
+.B .fr em { position: absolute; bottom: 4px; right: 6px; font: 500 .55rem var(--mono); color: var(--muted); font-style: normal; }
+.B .tg { width: 44px; height: 24px; border-radius: 999px; background: #D7DAE0; position: relative; } .B .tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.B .f2 .tg::after { left: 9px; width: 24px; } .B .f3 .tg { background: #8AB4F8; } .B .f3 .tg::after { left: 18px; } .B .f4 .tg { background: var(--c-mot); } .B .f4 .tg::after { left: 23px; }
+.B .live { position: absolute; left: 360px; top: 76px; } .B .live .tg { width: 60px; height: 32px; animation: tgbg 2.4s infinite; } .B .live .tg::after { width: 26px; height: 26px; animation: tgk 2.4s infinite cubic-bezier(.3,1.6,.5,1); }
+@keyframes tgk { 0%, 40% { left: 3px; } 50%, 90% { left: 31px; } } @keyframes tgbg { 0%, 40% { background: #D7DAE0; } 50%, 90% { background: var(--c-mot); } }
+.B .note { position: absolute; font: 600 1.15rem/1.15 var(--hand); color: var(--jink); }
+
+/* ===== C: running log ===== */
+.C .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 22px 0 18px; }
+.C .chips button { font: 600 .8rem/1 var(--disp); padding: .5rem .75rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; display: inline-flex; gap: .35rem; align-items: center; }
+.C .chips button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.C .log { list-style: none; margin: 0; padding: 0; background: repeating-linear-gradient(transparent 0 43px, rgba(47,91,211,.14) 43px 44px); }
+.C .log li { display: grid; grid-template-columns: 58px 26px 1fr auto; gap: 10px; align-items: center; height: 44px; }
+.C .log time { font: italic 500 .85rem Georgia, serif; color: var(--muted); } .C .log .ic { font-size: 1.1rem; text-align: center; }
+.C .log span { font: 600 1.25rem/1 var(--hand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .C .log li.hide { display: none; } .C .log span.st { font: 600 .62rem/1 var(--mono); overflow: visible; }
+.C .feat { background: #fff; border-radius: 16px; border: 1px solid var(--line); padding: 16px; box-shadow: 0 12px 24px -16px rgba(0,0,0,.35); margin-top: 18px; display: grid; grid-template-columns: 120px 1fr; gap: 16px; }
+.C .feat img { width: 120px; height: 160px; object-fit: cover; object-position: top; border-radius: 10px; }
+.C .feat b { display: block; font: 700 1.1rem/1.2 var(--disp); margin: .5rem 0 .3rem; } .C .feat p { margin: 0; color: var(--muted); font-size: .88rem; }
+.C .tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 22px; }
+.C .tally div { text-align: center; padding: 12px 6px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.C .tally b { display: block; font: 700 1.9rem/1 var(--hand); } .C .tally small { font-size: .72rem; color: var(--muted); }
+.C .scrib { margin-top: 20px; font: 600 1.2rem/1.2 var(--hand); color: var(--jink); rotate: -2deg; }
+
+.pick { margin-top: 64px; padding: 22px 24px; background: #fff; border-radius: 16px; border: 1px solid var(--line); }
+.pick h3 { margin: 0 0 .4rem; font: 700 1.2rem var(--disp); } .pick p { margin: .3rem 0; color: var(--muted); }
+@media (max-width: 900px) { .spread { grid-template-columns: 1fr; } .spread::after { display: none; } .pg.l, .pg.r { border-radius: 20px; } .A .tabs { position: static; flex-direction: row; margin-bottom: 14px; } .A .tabs button { writing-mode: horizontal-tb; width: auto; height: 36px; padding: 0 12px; border-radius: 10px; } .B .zone { height: auto; min-height: 270px; } }
+</style></head>
+<body><div class="wrap">
+  <header class="intro">
+    <h1>The last page: 3 directions</h1>
+    <p>One journal spread that can hold four kinds of side projects, and keeps working as the list grows. All entries below are samples to judge the structure, not final content.</p>
+    <div class="legend"><span><i style="background:var(--c-obs)"></i>Observed &amp; fixed (industrial design)</span><span><i style="background:var(--c-app)"></i>Apps I’d make better</span><span><i style="background:var(--c-trv)"></i>Travel &amp; experiences</span><span><i style="background:var(--c-mot)"></i>Micro-interactions before AI</span></div>
+  </header>
+
+  <!-- ===================== A ===================== -->
+  <section class="opt A">
+    <div class="opt-head"><b>A</b><h2>Index tabs</h2><p>The last page is a table of contents. Coloured divider tabs stick out of the page edge, one per category; the facing page shows that category’s entries. Most “organised notebook”.</p>
+      <div class="pros"><span>scales to any number of projects</span><span>clear categories at a glance</span><span class="c">least spontaneous of the three</span></div></div>
+    <div class="spread">
+      <div class="pg l"><span class="sample">sample</span>
+        <h3 class="t1">the last pages</h3><p class="sub">where leftover ideas land, sorted (mostly)</p>
+        <ol class="toc">
+          <li><span class="n" style="color:var(--c-obs)">01</span><div><b>Observed &amp; fixed</b><small>Everyday things that annoy me, and how I’d redesign them.</small></div><time>6 notes</time></li>
+          <li><span class="n" style="color:var(--c-app)">02</span><div><b>Apps I’d make better</b><small>Apps I use daily, with fixes I keep wishing for.</small></div><time>4 apps</time></li>
+          <li><span class="n" style="color:var(--c-trv)">03</span><div><b>Travel &amp; experiences</b><small>Places, queues, tickets and the design in between.</small></div><time>3 trips</time></li>
+          <li><span class="n" style="color:var(--c-mot)">04</span><div><b>Micro-interactions, before AI</b><small>Small motion I made by hand, frame by frame.</small></div><time>9 bits</time></li>
+        </ol>
+        <p class="sub" style="margin-top:24px">thanks for flipping to the very back ♡ — D</p><span class="pno">p. 96</span>
+      </div>
+      <div class="pg r" id="a-right">
+        <div class="tabs" role="group" aria-label="Sections">
+          <button type="button" data-s="obs" style="background:var(--c-obs)" aria-pressed="false">Observed</button>
+          <button type="button" data-s="app" style="background:var(--c-app)" aria-pressed="true">Apps</button>
+          <button type="button" data-s="trv" style="background:var(--c-trv)" aria-pressed="false">Travel</button>
+          <button type="button" data-s="mot" style="background:var(--c-mot)" aria-pressed="false">Motion</button>
+        </div>
+        <div id="a-body"></div><span class="pno">p. 97</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== B ===================== -->
+  <section class="opt B">
+    <div class="opt-head"><b>B</b><h2>Scrapbook corners</h2><p>Each category gets its own corner and its own kind of scrap: a sticky note with a fix sketch, app polaroids, a boarding pass and passport stamp, and a film strip of a toggle. Most “last page”: loose, tactile, personal.</p>
+      <div class="pros"><span>every category feels different</span><span>very memorable, shows craft</span><span class="c">shows 1–3 items per category, rest via “+ more”</span></div></div>
+    <div class="spread">
+      <div class="pg l"><span class="sample">sample</span>
+        <div class="zone">
+          <div class="zl"><span class="dot" style="background:var(--c-obs)"></span>noticed → fixed <span class="cnt">6</span></div>
+          <div class="sticky"><small>Observed · metro</small><p>Ticket gates beep the same for “ok” and “error”.</p><p class="fx">→ fix: two tones + a light that matches</p></div>
+          <svg class="sk" viewBox="0 0 140 150"><rect x="20" y="30" width="60" height="100" rx="8"/><rect x="34" y="46" width="32" height="20" rx="3"/><circle cx="50" cy="90" r="9"/><path d="M84 60 q20 -6 30 6 M84 80 q24 0 34 12"/><circle cx="50" cy="90" r="3" fill="#2E9E6B" stroke="none"/><text x="76" y="124">beep!</text><text x="90" y="40">✓ / ✕</text></svg>
+        </div>
+        <div class="zone">
+          <div class="zl"><span class="dot" style="background:var(--c-app)"></span>apps I’d make better <span class="cnt">4</span></div>
+          <div class="pola p1"><img src="assets/gpay/r-redeem.jpg" alt=""><b>GPay Wallet</b></div>
+          <div class="pola p2"><img src="assets/gpay/s-pincard.jpg" alt=""><b>GPay, part 2?</b></div>
+          <div class="pola p3"><div class="ph">🎧</div><b>music queue</b></div>
+          <span class="note" style="left:400px;top:120px;rotate:-6deg">+ 1 more →</span>
+        </div>
+        <span class="pno">p. 96</span>
+      </div>
+      <div class="pg r">
+        <div class="zone">
+          <div class="zl"><span class="dot" style="background:var(--c-trv)"></span>travel &amp; experiences <span class="cnt">3</span></div>
+          <div class="ticket"><div class="m"><small>Boarding pass · sample</small><div class="route">DEL<span>✈</span>IXL</div><p>the queue at security was the real UX problem</p></div><div class="s">GATE<br>14<br><br>SEAT<br>3A</div></div>
+          <div class="stamp">LEH<br>LADAKH<br>·2025·</div>
+        </div>
+        <div class="zone">
+          <div class="zl"><span class="dot" style="background:var(--c-mot)"></span>micro-interactions, before AI <span class="cnt">9</span></div>
+          <div class="strip"><div class="fr"><span class="tg"></span><em>01</em></div><div class="fr f2"><span class="tg"></span><em>02</em></div><div class="fr f3"><span class="tg"></span><em>03</em></div><div class="fr f4"><span class="tg"></span><em>04</em></div></div>
+          <div class="live"><span class="tg"></span></div>
+          <span class="note" style="left:350px;top:126px;rotate:-4deg">made frame<br>by frame</span>
+        </div>
+        <span class="pno">p. 97 · the end</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== C ===================== -->
+  <section class="opt C">
+    <div class="opt-head"><b>C</b><h2>Running log</h2><p>A dated, handwritten log on ruled lines: every side project is one line with a category icon and status, filterable by category. The facing page features the current obsession plus a tally. Most “diary”.</p>
+      <div class="pros"><span>the most scalable: new entries are one line</span><span>shows status (idea → sketching → done)</span><span class="c">less visual per project</span></div></div>
+    <div class="spread">
+      <div class="pg l"><span class="sample">sample</span>
+        <h3 class="t1">things I couldn’t leave alone</h3>
+        <div class="chips" id="c-chips"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="obs" aria-pressed="false"><span class="dot" style="background:var(--c-obs)"></span>Observed</button><button type="button" data-f="app" aria-pressed="false"><span class="dot" style="background:var(--c-app)"></span>Apps</button><button type="button" data-f="trv" aria-pressed="false"><span class="dot" style="background:var(--c-trv)"></span>Travel</button><button type="button" data-f="mot" aria-pressed="false"><span class="dot" style="background:var(--c-mot)"></span>Motion</button></div>
+        <ol class="log" id="c-log"></ol>
+        <span class="pno">p. 96</span>
+      </div>
+      <div class="pg r">
+        <p class="sub" style="margin:0;font-size:1.3rem">currently obsessing over ↓</p>
+        <div class="feat"><img src="assets/gpay/s-pincard.jpg" alt=""><div><span class="st done">✓ done</span><b>GPay Wallet</b><p>A PIN-locked way to pay people. Started as an observation about UPI scams.</p><p class="hand" style="color:var(--jink);font-size:1.15rem;margin-top:.6rem">open the case file →</p></div></div>
+        <div class="tally"><div><b style="color:var(--c-obs)">6</b><small>observed</small></div><div><b style="color:var(--c-app)">4</b><small>apps</small></div><div><b style="color:var(--c-trv)">3</b><small>trips</small></div><div><b style="color:var(--c-mot)">9</b><small>motion bits</small></div></div>
+        <p class="scrib">rules relax back here. half of these are still just ideas.</p>
+        <p class="sub" style="margin-top:30px">thanks for flipping to the very back ♡ — D</p>
+        <span class="pno">p. 97 · the end</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="pick"><h3>How to pick</h3>
+    <p><b>A</b> if you expect many projects and want it to feel organised. <b>B</b> if you want the page itself to be the showpiece. <b>C</b> if you want to log small ideas often without designing each one.</p>
+    <p>They also mix well, for example B’s scraps inside A’s tabs, or C’s log on the left with B’s scraps on the right.</p></div>
+</div>
+<script>
+const S = {
+  obs: { n: 'Observed & fixed', c: 'var(--c-obs)', p: 'Everyday friction I notice, with a sketch of how I’d fix it.', items: [['🚇', 'Metro gates beep the same for ok & error', 'Two tones and a matching light', 'wip'], ['🚪', 'The door that says pull but wants a push', 'A handle shape that tells you', 'idea'], ['🧴', 'Shampoo vs conditioner in the shower', 'Tactile marks on the cap', 'idea']] },
+  app: { n: 'Apps I’d make better', c: 'var(--c-app)', p: 'Apps I use every day, and the fixes I keep wishing for.', items: [['img:assets/gpay/r-redeem.jpg', 'GPay Wallet', 'A PIN-locked way to pay people', 'done'], ['🎧', 'Music app queue', 'A queue that remembers where you left off', 'wip'], ['🍽️', 'Food delivery', 'Split the bill before you order', 'idea']] },
+  trv: { n: 'Travel & experiences', c: 'var(--c-trv)', p: 'Trips, tickets, queues and the design hiding in between.', items: [['🏔️', 'Leh, Ladakh', 'Airport security queues, mapped', 'wip'], ['🚆', 'Overnight train', 'Finding your coach on a 600 m platform', 'idea'], ['🎟️', 'Museum tickets', 'One QR for the whole family', 'idea']] },
+  mot: { n: 'Micro-interactions, before AI', c: 'var(--c-mot)', p: 'Small motion I built by hand, frame by frame.', items: [['🔘', 'Toggle with a squish', 'After Effects, 2019', 'done'], ['🔄', 'Pull to refresh, but bouncy', 'Principle, 2020', 'done'], ['❤️', 'Like that bursts', 'Lottie, 2021', 'done']] },
+};
+const stl = { done: '✓ done', wip: '✎ sketching', idea: '○ idea' };
+const aBody = document.getElementById('a-body');
+const showA = (k) => { const s = S[k]; document.querySelectorAll('.A .tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === k)));
+  aBody.innerHTML = `<span class="sample" style="right:64px">sample</span><div class="sec-h"><span class="dot" style="background:${s.c};width:.9rem;height:.9rem"></span><h3>${s.n}</h3></div><p class="sec-p">${s.p}</p><div class="cards">${s.items.map(([ic, t, d, st]) => `<div class="card"><div class="thumb" style="background:color-mix(in srgb, ${s.c} 14%, #fff)">${ic.startsWith('img:') ? `<img src="${ic.slice(4)}" alt="">` : ic}</div><div><b>${t}</b><small>${d}</small><span class="st ${st}">${stl[st]}</span></div></div>`).join('')}</div><p class="more">see all ${k === 'obs' ? 6 : k === 'app' ? 4 : k === 'trv' ? 3 : 9} →</p>`; };
+document.querySelector('.A .tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showA(b.dataset.s); }); showA('app');
+const L = [['12 Nov', 'obs', '🚇', 'metro gates: same beep for ok & error', 'wip'], ['03 Nov', 'app', '💸', 'GPay Wallet: PIN-locked payments', 'done'], ['28 Oct', 'mot', '🔘', 'a toggle that squishes', 'done'], ['19 Oct', 'trv', '🏔️', 'Leh: security queue, mapped', 'wip'], ['11 Oct', 'app', '🎧', 'music queue that remembers', 'wip'], ['02 Oct', 'obs', '🚪', 'the pull/push door', 'idea'], ['24 Sep', 'mot', '🔄', 'bouncy pull to refresh', 'done'], ['15 Sep', 'trv', '🚆', 'finding coach B4 on time', 'idea'], ['06 Sep', 'app', '🍽️', 'split the bill before ordering', 'idea']];
+const log = document.getElementById('c-log');
+log.innerHTML = L.map(([d, k, ic, t, st]) => `<li data-k="${k}"><time>${d}</time><span class="ic">${ic}</span><span style="color:${S[k].c.replace('var(', 'var(')}">${t}</span><span class="st ${st}">${stl[st]}</span></li>`).join('');
+log.querySelectorAll('li > span:nth-child(3)').forEach(s => s.style.color = '#1D2018');
+document.getElementById('c-chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#c-chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); log.querySelectorAll('li').forEach(li => li.classList.toggle('hide', b.dataset.f !== 'all' && li.dataset.k !== b.dataset.f)); });
+</script>
+</body></html>
